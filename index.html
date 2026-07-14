@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUREA Desarrollos & Inmobiliaria | Propuestas Premium</title>
+    
+    <!-- Tailwind CSS para Estilos Rápidos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Iconos vectoriales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        aurea: {
+                            dark: '#050c14',       // Azul de Prusia muy oscuro
+                            panel: '#0a1524',      // Azul marino profundo para tarjetas
+                            accent: '#162b48',     // Azul intermedio para bordes
+                            gold: '#d4af37',       // Oro metálico clásico
+                            goldHover: '#b8921a',  // Oro oscuro para estados activos
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050c14; }
+        ::-webkit-scrollbar-thumb { background: #162b48; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+    </style>
+</head>
+<body class="bg-[#050c14] text-slate-100 font-sans min-h-screen antialiased">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-40 bg-[#050c14]/95 backdrop-blur-md border-b border-[#162b48]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <span class="text-2xl sm:text-3xl font-serif font-bold text-[#d4af37] tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-hotel"></i> AUREA
+                    </span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-slate-400 border-l border-[#162b48] pl-2 hidden sm:inline">Desarrollos & Real Estate</span>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#hero" class="text-sm font-semibold text-slate-300 hover:text-[#d4af37] transition-colors">Inicio</a>
+                    <a href="#portafolio" class="text-sm font-semibold text-slate-300 hover:text-[#d4af37] transition-colors">Propiedades</a>
+                    <a href="#calculadora" class="text-sm font-semibold text-slate-300 hover:text-[#d4af37] transition-colors">Simulador</a>
+                    <a href="#nosotros" class="text-sm font-semibold text-slate-300 hover:text-[#d4af37] transition-colors">Trayectoria</a>
+                    <a href="#contacto" class="bg-gradient-to-r from-[#d4af37] to-[#b8921a] text-[#050c14] font-bold px-6 py-2.5 rounded-full text-xs uppercase tracking-wider hover:shadow-lg hover:shadow-[#d4af37]/20 transition-all duration-300">
+                        Contactar Asesor
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO / BUSCADOR -->
+    <header id="hero" class="relative min-h-[85vh] flex items-center justify-center bg-[#050c14] overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1920&q=80" alt="Arquitectura" class="w-full h-full object-cover opacity-20 scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050c14] via-[#050c14]/80 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center mt-12">
+            <span class="inline-block text-[#d4af37] uppercase tracking-[0.3em] text-xs font-bold mb-4 bg-[#d4af37]/10 px-4 py-1.5 rounded-full border border-[#d4af37]/20">
+                PROPIEDADES DE AUTOR & DESARROLLOS DE POZO
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-serif font-bold text-white mb-6 leading-tight">
+                Espacios que Inspiran <br />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#b8921a] italic">Inversión y Estilo de Vida</span>
+            </h1>
+            <p class="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto mb-12 font-light">
+                Unimos la solidez de los desarrollos inmobiliarios de pozo con una cartera selecta de propiedades listas para habitar. Tu próximo activo, respaldado por expertos.
+            </p>
+
+            <!-- BUSCADOR INTERACTIVO -->
+            <div class="w-full max-w-4xl mx-auto bg-[#0a1524]/90 backdrop-blur-lg border border-[#162b48] rounded-2xl p-6 shadow-2xl">
+                <form id="searchForm" class="grid grid-cols-1 md:grid-cols-4 gap-4 text-left">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Operación</label>
+                        <div class="relative">
+                            <select id="opSelect" class="w-full bg-[#050c14] border border-[#162b48] rounded-lg py-3 px-4 text-sm text-white focus:outline-none focus:border-[#d4af37] appearance-none cursor-pointer">
+                                <option value="todos">Todos</option>
+                                <option value="De Pozo">Desarrollos en Pozo</option>
+                                <option value="Venta">Venta Listas</option>
+                                <option value="Alquiler">Alquileres</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Tipología</label>
+                        <div class="relative">
+                            <select id="typeSelect" class="w-full bg-[#050c14] border border-[#162b48] rounded-lg py-3 px-4 text-sm text-white focus:outline-none focus:border-[#d4af37] appearance-none cursor-pointer">
+                                <option value="todos">Todas</option>
+                                <option value="1 Dormitorio">1 Dormitorio</option>
+                                <option value="2 Dormitorios">2 Dormitorios</option>
+                                <option value="Monoambiente">Monoambientes</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Zona de Interés</label>
+                        <div class="relative">
+                            <select id="locSelect" class="w-full bg-[#050c14] border border-[#162b48] rounded-lg py-3 px-4 text-sm text-white focus:outline-none focus:border-[#d4af37] appearance-none cursor-pointer">
+                                <option value="todos">Todas las zonas</option>
+                                <option value="Norte">Zona Norte / San Lorenzo</option>
+                                <option value="Centro">Macrocentro / Tres Cerritos</option>
+                                <option value="Sur">Zona Sur / Valle de Lerma</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full bg-gradient-to-r from-[#d4af37] to-[#b8921a] text-[#050c14] font-bold py-3 px-6 rounded-lg text-sm uppercase tracking-wider hover:shadow-lg hover:shadow-[#d4af37]/25 transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass"></i> Buscar Unidades
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- METRICAS DE TRAYECTORIA (Inspiradas en tus referencias) -->
+    <section class="py-16 bg-[#0a1524]/40 border-y border-[#162b48]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                <div class="p-4 border-r border-[#162b48]/60 last:border-0">
+                    <span class="block text-4xl sm:text-5xl font-serif font-bold text-[#d4af37] mb-2">+12</span>
+                    <span class="text-xs uppercase tracking-widest text-slate-400 font-bold">Años en el Mercado</span>
+                </div>
+                <div class="p-4 lg:border-r border-[#162b48]/60 last:border-0">
+                    <span class="block text-4xl sm:text-5xl font-serif font-bold text-[#d4af37] mb-2">45.000m²</span>
+                    <span class="text-xs uppercase tracking-widest text-slate-400 font-bold">Proyectados e Invertidos</span>
+                </div>
+                <div class="p-4 border-r border-[#162b48]/60 last:border-0">
+                    <span class="block text-4xl sm:text-5xl font-serif font-bold text-[#d4af37] mb-2">350+</span>
+                    <span class="text-xs uppercase tracking-widest text-slate-400 font-bold">Inversores Activos</span>
+                </div>
+                <div class="p-4 last:border-0">
+                    <span class="block text-4xl sm:text-5xl font-serif font-bold text-[#d4af37] mb-2">100%</span>
+                    <span class="text-xs uppercase tracking-widest text-slate-400 font-bold">Garantía Fiduciaria</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTAFOLIO DE PROPIEDADES -->
+    <section id="portafolio" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-4">
+            <div>
+                <span class="text-[#d4af37] font-bold uppercase tracking-widest text-xs">Propiedades & Fideicomisos</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white mt-2">Unidades Destacadas</h2>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="resetFilters()" class="text-xs text-slate-400 hover:text-white transition-colors">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> Reestablecer
+                </button>
+            </div>
+        </div>
+
+        <div id="propGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Renderizado dinámico de tarjetas por JS -->
+        </div>
+    </section>
+
+    <!-- CALCULADORA FINANCIERA (En base al valor ingresado) -->
+    <section id="calculadora" class="py-24 bg-[#0a1524]/60 border-y border-[#162b48]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-[#d4af37] font-bold uppercase tracking-widest text-xs">Financiación & Alquiler</span>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white mt-2 mb-6">Calculá tu Plan de Pago</h2>
+                    <p class="text-slate-300 leading-relaxed mb-8 font-light">
+                        Simulá la estructura financiera de tu adquisición. Ajustá el valor del inmueble, el porcentaje de anticipo a la firma del contrato y el plazo de financiación para conocer el valor estimado de las cuotas.
+                    </p>
+                    <div class="bg-[#050c14]/60 p-6 rounded-xl border border-[#162b48]">
+                        <span class="text-xs uppercase text-slate-400 tracking-wider">Anticipo de Entrada</span>
+                        <div id="anticipoVal" class="text-2xl font-serif font-bold text-[#d4af37] mt-1">USD 24.000</div>
+                    </div>
+                </div>
+
+                <div class="bg-[#050c14]/80 p-8 rounded-2xl border border-[#162b48] shadow-xl">
+                    <h3 class="text-xl font-serif font-semibold mb-6 text-white">
+                        <i class="fa-solid fa-calculator text-[#d4af37] mr-2"></i>Simulador de Cuotas
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-sm text-slate-300 mb-2">
+                                <span>Valor de Unidad (USD)</span>
+                                <span id="valLabel" class="text-[#d4af37] font-bold">USD 80.000</span>
+                            </div>
+                            <input type="range" id="valRange" min="40000" max="250000" step="5000" value="80000" class="w-full h-1 bg-[#162b48] rounded-lg appearance-none cursor-pointer accent-[#d4af37]">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm text-slate-300 mb-2">
+                                <span>Porcentaje de Anticipo</span>
+                                <span id="pctLabel" class="text-[#d4af37] font-bold">30%</span>
+                            </div>
+                            <input type="range" id="pctRange" min="20" max="60" step="5" value="30" class="w-full h-1 bg-[#162b48] rounded-lg appearance-none cursor-pointer accent-[#d4af37]">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm text-slate-300 mb-2">
+                                <span>Plazo de Financiación</span>
+                                <span id="plazoLabel" class="text-[#d4af37] font-bold">24 Meses</span>
+                            </div>
+                            <input type="range" id="plazoRange" min="12" max="36" step="6" value="24" class="w-full h-1 bg-[#162b48] rounded-lg appearance-none cursor-pointer accent-[#d4af37]">
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-[#162b48] text-center">
+                        <span class="text-xs uppercase text-slate-400 tracking-widest font-bold">Cuota Mensual Promedio</span>
+                        <div id="cuotaVal" class="text-4xl sm:text-5xl font-serif font-bold text-[#d4af37] mt-2 animate-pulse">
+                            USD 2.333
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-3">*Cálculo orientativo sin cargos de sellados fiduciarios.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRAYECTORIA / NOSOTROS -->
+    <section id="nosotros" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <div class="absolute inset-0 border-2 border-[#d4af37] rounded-2xl translate-x-4 translate-y-4 -z-10"></div>
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="Trayectoria" class="rounded-2xl border border-[#162b48] shadow-2xl w-full h-[450px] object-cover" />
+            </div>
+
+            <div>
+                <span class="text-[#d4af37] font-bold uppercase tracking-widest text-xs">AUREA Desarrollos</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white mt-2 mb-6">Solidez que Trasciende</h2>
+                <p class="text-slate-300 font-light leading-relaxed mb-6">
+                    Creemos que cada m² construido debe aportar valor urbano y financiero. Nos especializamos en estructurar fideicomisos de alta gama, asegurando la administración transparente del capital y el cumplimiento estricto de los plazos de obra acordados.
+                </p>
+                <div class="space-y-4">
+                    <div className="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-[#d4af37] mt-1 mr-2"></i>
+                        <span>Diseño contemporáneo y terminaciones de autor.</span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-[#d4af37] mt-1 mr-2"></i>
+                        <span>Estructuras de fideicomiso al costo totalmente blindadas.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="py-24 bg-[#0a1524]/40 border-t border-[#162b48]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="text-[#d4af37] font-bold uppercase tracking-widest text-xs">Atención Confidencial</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white mt-2">¿Buscás tu próximo activo?</h2>
+                <p class="text-slate-400 mt-2">Contactate con nuestro equipo para recibir la carpeta técnica completa.</p>
+            </div>
+
+            <div class="max-w-xl mx-auto bg-[#050c14] border border-[#162b48] p-8 rounded-2xl shadow-xl">
+                <form id="contactForm" class="space-y-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Nombre Completo</label>
+                        <input type="text" required class="w-full bg-[#0a1524] border border-[#162b48] rounded-lg py-3 px-4 text-sm text-white focus:outline-none focus:border-[#d4af37]" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Correo Electrónico</label>
+                        <input type="email" required class="w-full bg-[#0a1524] border border-[#162b48] rounded-lg py-3 px-4 text-sm text-white focus:outline-none focus:border-[#d4af37]" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Consulta</label>
+                        <textarea rows="4" required class="w-full bg-[#0a1524] border border-[#162b48] rounded-lg py-3 px-4 text-sm text-white focus:outline-none focus:border-[#d4af37] resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-[#d4af37] to-[#b8921a] text-[#050c14] font-bold py-4 rounded-lg text-sm uppercase tracking-wider hover:shadow-lg transition-all duration-300">
+                        Enviar Consulta
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#050c14] border-t border-[#162b48] py-12 text-slate-500 text-xs text-center">
+        <p>© 2026 AUREA Desarrollos S.A. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- DETALLE MODAL -->
+    <div id="detailModal" class="fixed inset-0 z-50 bg-[#050c14]/85 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="bg-[#0a1524] border border-[#162b48] rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 bg-[#050c14]/85 text-white hover:text-[#d4af37] h-8 w-8 rounded-full flex items-center justify-center border border-[#162b48] z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="h-64 relative">
+                <img id="modalImg" src="" alt="Propiedad" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6 space-y-4">
+                <h3 id="modalTitle" class="text-2xl font-serif font-bold text-white"></h3>
+                <p id="modalDesc" class="text-slate-300 text-sm font-light leading-relaxed"></p>
+                <div class="text-2xl font-serif font-bold text-[#d4af37]" id="modalPrice"></div>
+                <div class="pt-4 flex gap-4">
+                    <button onclick="closeModal()" class="flex-grow bg-gradient-to-r from-[#d4af37] to-[#b8921a] text-[#050c14] font-bold py-3 rounded-lg text-xs uppercase tracking-wider text-center">
+                        Solicitar Ficha Técnica Completa
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGICA SCRIPT -->
+    <script>
+        const CARDS_DATA = [
+            {
+                id: 1,
+                title: "Aurea Norte Plaza",
+                type: "2 Dormitorios",
+                operation: "De Pozo",
+                location: "Norte",
+                price: 98000,
+                img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80",
+                desc: "Espectacular lanzamiento en pozo. Unidades exclusivas en el corredor norte con balcón terraza y parrillero individual. Proyecto financiado bajo fideicomiso al costo."
+            },
+            {
+                id: 2,
+                title: "Edificio Legacy Centro",
+                type: "Monoambiente",
+                operation: "Venta",
+                location: "Centro",
+                price: 52000,
+                img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+                desc: "Monoambiente terminado y listo para escriturar en el corazón de la ciudad. Ideal para inversión de renta inmediata o alquiler temporal (Airbnb)."
+            },
+            {
+                id: 3,
+                title: "Duplex Residenciales del Sur",
+                type: "2 Dormitorios",
+                operation: "Alquiler",
+                location: "Sur",
+                price: 650,
+                img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80",
+                desc: "Excelente casa dúplex en zona residencial de alta consolidación. Cuenta con cochera doble, parquizado trasero e interior con diseño moderno de concepto abierto."
+            }
+        ];
+
+        // RENDER DE TARJETAS
+        function renderCards(properties) {
+            const grid = document.getElementById("propGrid");
+            grid.innerHTML = "";
+            
+            properties.forEach(prop => {
+                const badgeClass = prop.operation === "De Pozo" 
+                    ? "bg-[#d4af37] text-[#050c14]" 
+                    : "bg-[#050c14] text-[#d4af37] border border-[#d4af37]/40";
+
+                const priceText = prop.operation === "Alquiler" 
+                    ? `USD ${prop.price}/mes` 
+                    : `Desde USD ${prop.price.toLocaleString('es-ES')}`;
+
+                const cardHtml = `
+                    <div class="bg-[#0a1524] border border-[#162b48] rounded-2xl overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-[#d4af37]/30 group">
+                        <div class="relative h-[220px] overflow-hidden">
+                            <img src="${prop.img}" alt="${prop.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                            <span class="absolute top-4 left-4 ${badgeClass} font-bold px-3 py-1 rounded text-[10px] uppercase tracking-wider">
+                                ${prop.operation}
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div>
+                                <span class="text-[#d4af37] text-xs uppercase tracking-widest font-bold">${prop.type} • Zona ${prop.location}</span>
+                                <h3 class="text-xl font-serif font-bold text-white mt-1 group-hover:text-[#d4af37] transition-colors">${prop.title}</h3>
+                            </div>
+                            <div class="flex items-center justify-between pt-2">
+                                <div class="text-lg font-serif font-bold text-[#d4af37]">
+                                    ${priceText}
+                                </div>
+                                <button onclick="openModal(${prop.id})" class="text-xs uppercase font-bold tracking-wider text-slate-300 hover:text-[#d4af37] transition-colors flex items-center gap-1">
+                                    Detalles <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += cardHtml;
+            });
+        }
+
+        // FILTRADO
+        document.getElementById("searchForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const op = document.getElementById("opSelect").value;
+            const type = document.getElementById("typeSelect").value;
+            const loc = document.getElementById("locSelect").value;
+
+            const filtered = CARDS_DATA.filter(prop => {
+                const matchOp = op === "todos" || prop.operation === op;
+                const matchType = type === "todos" || prop.type === type;
+                const matchLoc = loc === "todos" || prop.location === loc;
+                return matchOp && matchType && matchLoc;
+            });
+
+            renderCards(filtered);
+        });
+
+        function resetFilters() {
+            document.getElementById("opSelect").value = "todos";
+            document.getElementById("typeSelect").value = "todos";
+            document.getElementById("locSelect").value = "todos";
+            renderCards(CARDS_DATA);
+        }
+
+        // MODAL DETALLE
+        function openModal(id) {
+            const prop = CARDS_DATA.find(p => p.id === id);
+            if (!prop) return;
+
+            document.getElementById("modalImg").src = prop.img;
+            document.getElementById("modalTitle").innerText = prop.title;
+            document.getElementById("modalDesc").innerText = prop.desc;
+            document.getElementById("modalPrice").innerText = prop.operation === "Alquiler" 
+                ? `USD ${prop.price}/mes` 
+                : `Desde USD ${prop.price.toLocaleString('es-ES')}`;
+
+            document.getElementById("detailModal").style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("detailModal").style.display = "none";
+        }
+
+        // CALCULADORA
+        const valRange = document.getElementById("valRange");
+        const pctRange = document.getElementById("pctRange");
+        const plazoRange = document.getElementById("plazoRange");
+
+        function calculateLoan() {
+            const val = parseInt(valRange.value);
+            const pct = parseInt(pctRange.value);
+            const plazo = parseInt(plazoRange.value);
+
+            const anticipo = val * (pct / 100);
+            const saldo = val - anticipo;
+            const cuota = saldo / plazo;
+
+            document.getElementById("valLabel").innerText = `USD ${val.toLocaleString('es-ES')}`;
+            document.getElementById("pctLabel").innerText = `${pct}%`;
+            document.getElementById("plazoLabel").innerText = `${plazo} Meses`;
+            document.getElementById("anticipoVal").innerText = `USD ${Math.round(anticipo).toLocaleString('es-ES')}`;
+            document.getElementById("cuotaVal").innerText = `USD ${Math.round(cuota).toLocaleString('es-ES')}`;
+        }
+
+        [valRange, pctRange, plazoRange].forEach(input => {
+            input.addEventListener("input", calculateLoan);
+        });
+
+        // INICIALIZACIÓN
+        renderCards(CARDS_DATA);
+        calculateLoan();
+    </script>
+</body>
+</html>
